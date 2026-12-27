@@ -1,69 +1,51 @@
-"use client";
-
-import React from "react";
-import { motion } from "framer-motion";
-import {
-  slideInFromLeft,
-  slideInFromRight,
-  slideInFromTop,
-} from "@/utils/motion";
-import { SparklesIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
+import ButtonLink from "@/components/ui/ButtonLink";
+import TextLink from "@/components/ui/TextLink";
+import { profile } from "@/data/profile";
 
 const HeroContent = () => {
   return (
-    <motion.div
-      initial="hidden"
-      animate="visible"
-      className="flex flex-col md:flex-row items-center justify-center px-6 md:px-20 mt-20 md:mt-40 w-full z-20"
-    >
-      <div className="h-full w-full flex flex-col gap-5 justify-center m-auto text-start">
-        <motion.div
-          variants={slideInFromTop}
-          className="Welcome-box py-8 px-7 border border-[#80e8af8b] opacity-[0.9]"
-        >
-          <SparklesIcon className="text-green-500 mr-2.5 h-5 w-5" />
-          <h1 className=" text-white text-2xl font-bold">
-            Fullstack Developer
-          </h1>
-        </motion.div>
-
-        <motion.div
-          variants={slideInFromLeft(0.5)}
-          className="flex flex-col gap-6 mt-6 text-4xl md:text-6xl font-bold text-white w-full max-w-[600px] h-auto"
-        >
-          <span>
-            Providing
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-900 to-green-200">
-              {" "}
-              the best{" "}
-            </span>
-            project exprience
-          </span>
-        </motion.div>
-
-        <motion.p
-          variants={slideInFromLeft(0.8)}
-          className="text-lg text-white my-5 max-w-[600px]"
-        >
-          I&apos;m a Full Stack Software Engineer with experience in Website,
-          Mobile, and Software development. Check out my projects and skills.
-        </motion.p>
+    <div className="hero-content">
+      <div className="hero-copy">
+        <p className="hero-kicker">
+          {profile.availability} · {profile.location} · Up to 20h/week during semester
+        </p>
+        <h1 className="hero-title">{profile.name}</h1>
+        <p className="hero-role">Backend &amp; Full-Stack Software Engineer</p>
+        <p className="hero-description">
+          {profile.degree} student ({profile.semester.toLowerCase()}) at{" "}
+          {profile.university}, Germany. Focused on backend development,
+          full-stack applications, and secure software engineering.
+        </p>
+        <div className="hero-stack">
+          <span className="eyebrow">Core stack</span>
+          <span>React · TypeScript · Node.js · Python · SQL · Java · C · C++</span>
+        </div>
+        <div className="hero-actions">
+          <ButtonLink href="#projects">View selected projects</ButtonLink>
+          <ButtonLink href={profile.links.cvRequest} variant="secondary">
+            Request CV by email
+          </ButtonLink>
+          <TextLink href={profile.links.github} target="_blank" rel="noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </TextLink>
+          <TextLink href={profile.links.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn <span aria-hidden="true">↗</span>
+          </TextLink>
+        </div>
       </div>
 
-      <motion.div
-        variants={slideInFromRight(0.8)}
-        className="w-full h-full flex justify-end items-center "
-      >
-        <Image 
+      <div className="hero-portrait">
+        <Image
           src="/portfolio.png"
-          alt="work icons"
+          alt={`Portrait of ${profile.name}`}
           height={650}
           width={650}
-          className="w-full h-auto"
+          loading="eager"
+          sizes="(max-width: 767px) 128px, 224px"
         />
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 };
 

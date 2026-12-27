@@ -1,11 +1,13 @@
-import React from "react";
 import HeroContent from "../sub/HeroContent";
+import Container from "@/components/layout/Container";
 
 const Hero = () => {
   return (
-    <div className="relative flex flex-col h-full w-full" id="about-me">
-      <HeroContent />
-    </div>
+    <section className="section hero-section-wrapper" id="home" aria-label="Introduction">
+      <Container className="hero-section">
+        <HeroContent />
+      </Container>
+    </section>
   );
 };
 
